@@ -3,8 +3,8 @@ import * as vscode from 'vscode';
 const suppressedUntil = new Map<string, number>();
 
 /**
- * Tạm chặn auto-open cho một tài liệu (dùng khi người dùng bấm "Mở XML nguồn",
- * để preview không giành lại tab ngay sau đó).
+ * Temporarily suppress auto-open for a document (used when the user clicks
+ * "Open XML source" so the preview does not reclaim the tab right after).
  */
 export function suppressAutoOpen(uri: vscode.Uri, ttlMs = 2000): void {
   suppressedUntil.set(uri.toString(), Date.now() + ttlMs);

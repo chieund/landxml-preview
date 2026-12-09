@@ -1,6 +1,6 @@
 /**
- * Bộ phân tích LandXML tối giản, chạy trong webview (dùng DOMParser của trình duyệt).
- * Không phụ thuộc thư viện ngoài, namespace-agnostic (dựa vào localName).
+ * Minimal LandXML parser that runs in the webview (using the browser DOMParser).
+ * No external dependencies, namespace-agnostic (relies on localName).
  */
 
 export interface Vec3 {
@@ -141,7 +141,7 @@ function parseVec(el: Element | undefined | null): Vec3 | undefined {
   if (parts.length < 2) {
     return undefined;
   }
-  // LandXML ghi theo thứ tự Northing, Easting, [Elevation] — Bắc trước, không phải E-N.
+  // LandXML stores coordinates as Northing, Easting, [Elevation] — north first, not E-N.
   const n = Number(parts[0]);
   const e = Number(parts[1]);
   if (!Number.isFinite(e) || !Number.isFinite(n)) {
@@ -182,7 +182,7 @@ function parseCoordGeom(parent: Element): Segment[] {
   return out;
 }
 
-/** Lấy mẫu một cung tròn thành chuỗi điểm. */
+/** Sample a circular arc into a point chain. */
 function sampleArc(segment: Segment, steps = 32): Vec3[] {
   const { start, end, center } = segment;
   if (!start || !end || !center) {
@@ -220,7 +220,7 @@ function sampleArc(segment: Segment, steps = 32): Vec3[] {
   return out;
 }
 
-/** Chuyển danh sách đoạn hình học thành polyline để vẽ. */
+/** Convert a list of geometry segments into a polyline for drawing. */
 export function segmentsToPoints(segments: Segment[]): Vec3[] {
   const out: Vec3[] = [];
   const push = (v: Vec3) => {
@@ -263,7 +263,7 @@ function parseAlignments(root: Element): Alignment[] {
         }
       }
       out.push({
-        name: attr(el, 'name') || '(không tên)',
+        name: attr(el, 'name') || '(unnamed)',
         desc: attr(el, 'desc'),
         length: attrNum(el, 'length'),
         staStart: attrNum(el, 'staStart'),
@@ -319,7 +319,7 @@ function parseSurfaces(root: Element): Surface[] {
       }
 
       out.push({
-        name: attr(el, 'name') || '(không tên)',
+        name: attr(el, 'name') || '(unnamed)',
         points,
         faces,
         surfType: attr(definition, 'surfType') || 'TIN',
@@ -334,7 +334,7 @@ function parsePolylineFeatures(root: Element, groupName: string, itemName: strin
   for (const group of kids(root, groupName)) {
     for (const el of kids(group, itemName)) {
       out.push({
-        name: attr(el, 'name') || '(không tên)',
+        name: attr(el, 'name') || '(unnamed)',
         code: attr(el, 'code'),
         closed,
         area: attrNum(el, 'area'),
@@ -402,11 +402,11 @@ function parserErrorMessage(el: Element): string {
       .trim();
   }
   if (!raw) {
-    return 'XML không hợp lệ.';
+    return 'Invalid XML.';
   }
   const match = /line (\d+) at column (\d+):\s*(.*)/i.exec(raw);
   if (match) {
-    return `Dòng ${match[1]}, cột ${match[2]}: ${match[3]}`;
+    return `Line ${match[1]}, column ${match[2]}: ${match[3]}`;
   }
   return raw;
 }
@@ -421,12 +421,12 @@ export function parseLandXml(text: string, fileName = ''): LandXmlModel {
 
   const root = doc.documentElement;
   if (!root) {
-    throw new Error('Tệp rỗng hoặc không có phần tử gốc.');
+    throw new Error('The file is empty or has no root element.');
   }
 
   const warnings: string[] = [];
   if (root.localName !== 'LandXML') {
-    warnings.push(`Phần tử gốc là <${root.localName}>, không phải <LandXML>.`);
+    warnings.push(`The root element is <${root.localName}>, not <LandXML>.`);
   }
 
   const project = firstKid(root, 'Project');
@@ -461,13 +461,13 @@ export function parseLandXml(text: string, fileName = ''): LandXmlModel {
   };
 
   if (model.header.version && !/^1\./.test(model.header.version)) {
-    warnings.push(`Phiên bản LandXML ${model.header.version} chưa được kiểm thử.`);
+    warnings.push(`LandXML version ${model.header.version} has not been tested.`);
   }
 
   return model;
 }
 
-/** Tập hợp mọi điểm dùng để tính khung nhìn. */
+/** Collect every point used to compute the viewport. */
 export function collectPoints(model: LandXmlModel): Vec3[] {
   const out: Vec3[] = [];
   for (const alignment of model.alignments) {

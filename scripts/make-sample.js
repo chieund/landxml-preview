@@ -8,7 +8,7 @@ const n0 = 1200000;
 const step = 15;
 
 const f = (v) => v.toFixed(3);
-// LandXML: Northing trước, Easting sau.
+// LandXML: Northing first, Easting second.
 const ne = (e, n) => `${f(n)} ${f(e)}`;
 
 const pts = [];
@@ -43,7 +43,7 @@ const pnts = pts.map((p) => `        <P id="${p.id}">${ne(p.e, p.n)} ${f(p.z)}</
 const faceLines = faces.map((t) => `        <F>${t.join(' ')}</F>`).join('\n');
 
 const alignments = `
-    <Alignment name="Tuyến chính A" length="178.540" staStart="0.000" desc="Tuyến thử nghiệm">
+    <Alignment name="Main Line A" length="178.540" staStart="0.000" desc="Demo alignment">
       <CoordGeom>
         <Line dir="90.00000000" length="60.000">
           <Start>${ne(499980, 1200040)}</Start>
@@ -60,7 +60,7 @@ const alignments = `
         </Line>
       </CoordGeom>
     </Alignment>
-    <Alignment name="Nhánh B" length="70.000" staStart="0.000">
+    <Alignment name="Branch B" length="70.000" staStart="0.000">
       <CoordGeom>
         <Line dir="45.00000000" length="70.000">
           <Start>${ne(500010, 1200000)}</Start>
@@ -70,7 +70,7 @@ const alignments = `
     </Alignment>`;
 
 const parcels = `
-    <Parcel name="Thửa 101" area="1200.000" code="LND">
+    <Parcel name="Parcel 101" area="1200.000" code="LND">
       <CoordGeom>
         <Line><Start>${ne(500020, 1200010)}</Start><End>${ne(500060, 1200010)}</End></Line>
         <Line><Start>${ne(500060, 1200010)}</Start><End>${ne(500060, 1200040)}</End></Line>
@@ -78,7 +78,7 @@ const parcels = `
         <Line><Start>${ne(500020, 1200040)}</Start><End>${ne(500020, 1200010)}</End></Line>
       </CoordGeom>
     </Parcel>
-    <Parcel name="Thửa 102" area="900.000" code="LND">
+    <Parcel name="Parcel 102" area="900.000" code="LND">
       <CoordGeom>
         <Line><Start>${ne(500090, 1200020)}</Start><End>${ne(500120, 1200020)}</End></Line>
         <Line><Start>${ne(500120, 1200020)}</Start><End>${ne(500120, 1200050)}</End></Line>
@@ -88,13 +88,13 @@ const parcels = `
     </Parcel>`;
 
 const planFeatures = `
-    <PlanFeature name="Mương thoát nước" code="DITCH">
+    <PlanFeature name="Drainage ditch" code="DITCH">
       <CoordGeom>
         <Line><Start>${ne(500000, 1200100)}</Start><End>${ne(500070, 1200100)}</End></Line>
         <Line><Start>${ne(500070, 1200100)}</Start><End>${ne(500070, 1200130)}</End></Line>
       </CoordGeom>
     </PlanFeature>
-    <PlanFeature name="Mép đường" code="EDGE">
+    <PlanFeature name="Road edge" code="EDGE">
       <CoordGeom>
         <Line><Start>${ne(499980, 1200035)}</Start><End>${ne(500040, 1200035)}</End></Line>
         <Line><Start>${ne(500040, 1200035)}</Start><End>${ne(500085, 1200080)}</End></Line>
@@ -113,18 +113,18 @@ const cgPoints = [
   .join('\n');
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-12-09" time="08:30:00" language="Vietnamese">
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-12-09" time="08:30:00" language="English">
   <Units>
     <Metric linearUnit="meter" areaUnit="squareMeter" volumeUnit="cubicMeter" angularUnit="decimal degrees" directionUnit="decimal degrees"/>
   </Units>
   <CoordinateSystem name="VN-2000 / TM-3 105 do 00"/>
-  <Project name="Dự án mẫu LandXML Preview" desc="Dữ liệu minh hoạ"/>
+  <Project name="LandXML Preview sample project" desc="Illustrative data"/>
   <Application name="LandXML Preview" manufacturer="chieund" version="0.0.1"/>
   <Alignments name="Alignments">
 ${alignments}
   </Alignments>
   <Surfaces>
-    <Surface name="Địa hình tự nhiên">
+    <Surface name="Natural terrain">
       <Definition surfType="TIN">
         <Pnts>
 ${pnts}

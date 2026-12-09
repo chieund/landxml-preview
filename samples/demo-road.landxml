@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-12-09" time="08:30:00" language="Vietnamese">
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-12-09" time="08:30:00" language="English">
   <Units>
     <Metric linearUnit="meter" areaUnit="squareMeter" volumeUnit="cubicMeter" angularUnit="decimal degrees" directionUnit="decimal degrees"/>
   </Units>
   <CoordinateSystem name="VN-2000 / TM-3 105 do 00"/>
-  <Project name="Dự án mẫu LandXML Preview" desc="Dữ liệu minh hoạ"/>
+  <Project name="LandXML Preview sample project" desc="Illustrative data"/>
   <Application name="LandXML Preview" manufacturer="chieund" version="0.0.1"/>
   <Alignments name="Alignments">
 
-    <Alignment name="Tuyến chính A" length="178.540" staStart="0.000" desc="Tuyến thử nghiệm">
+    <Alignment name="Main Line A" length="178.540" staStart="0.000" desc="Demo alignment">
       <CoordGeom>
         <Line dir="90.00000000" length="60.000">
           <Start>1200040.000 499980.000</Start>
@@ -25,7 +25,7 @@
         </Line>
       </CoordGeom>
     </Alignment>
-    <Alignment name="Nhánh B" length="70.000" staStart="0.000">
+    <Alignment name="Branch B" length="70.000" staStart="0.000">
       <CoordGeom>
         <Line dir="45.00000000" length="70.000">
           <Start>1200000.000 500010.000</Start>
@@ -35,7 +35,7 @@
     </Alignment>
   </Alignments>
   <Surfaces>
-    <Surface name="Địa hình tự nhiên">
+    <Surface name="Natural terrain">
       <Definition surfType="TIN">
         <Pnts>
         <P id="1">1200000.000 500000.000 101.677</P>
@@ -367,7 +367,7 @@
   </Surfaces>
   <Parcels>
 
-    <Parcel name="Thửa 101" area="1200.000" code="LND">
+    <Parcel name="Parcel 101" area="1200.000" code="LND">
       <CoordGeom>
         <Line><Start>1200010.000 500020.000</Start><End>1200010.000 500060.000</End></Line>
         <Line><Start>1200010.000 500060.000</Start><End>1200040.000 500060.000</End></Line>
@@ -375,7 +375,7 @@
         <Line><Start>1200040.000 500020.000</Start><End>1200010.000 500020.000</End></Line>
       </CoordGeom>
     </Parcel>
-    <Parcel name="Thửa 102" area="900.000" code="LND">
+    <Parcel name="Parcel 102" area="900.000" code="LND">
       <CoordGeom>
         <Line><Start>1200020.000 500090.000</Start><End>1200020.000 500120.000</End></Line>
         <Line><Start>1200020.000 500120.000</Start><End>1200050.000 500120.000</End></Line>
@@ -386,13 +386,13 @@
   </Parcels>
   <PlanFeatures>
 
-    <PlanFeature name="Mương thoát nước" code="DITCH">
+    <PlanFeature name="Drainage ditch" code="DITCH">
       <CoordGeom>
         <Line><Start>1200100.000 500000.000</Start><End>1200100.000 500070.000</End></Line>
         <Line><Start>1200100.000 500070.000</Start><End>1200130.000 500070.000</End></Line>
       </CoordGeom>
     </PlanFeature>
-    <PlanFeature name="Mép đường" code="EDGE">
+    <PlanFeature name="Road edge" code="EDGE">
       <CoordGeom>
         <Line><Start>1200035.000 499980.000</Start><End>1200035.000 500040.000</End></Line>
         <Line><Start>1200035.000 500040.000</Start><End>1200080.000 500085.000</End></Line>

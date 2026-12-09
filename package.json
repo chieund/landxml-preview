@@ -1,7 +1,7 @@
 {
   "name": "landxml-preview",
   "displayName": "LandXML Preview",
-  "description": "Xem LandXML 2D/3D: tuyến, bề mặt TIN, thửa đất, điểm khảo sát. Offline, hỗ trợ VN-2000.",
+  "description": "View LandXML in 2D/3D: alignments, TIN surfaces, parcels and survey points. Offline, VN-2000 ready.",
   "version": "0.0.1",
   "publisher": "chieund",
   "license": "MIT",
@@ -57,7 +57,7 @@
         "landxml.preview.autoOpen": {
           "type": "boolean",
           "default": true,
-          "description": "Tự động mở tệp .xml có nội dung <LandXML> bằng bản xem trước (thay vì editor văn bản)."
+          "description": "Automatically open .xml files that contain <LandXML> in the preview (instead of the text editor)."
         }
       }
     },
@@ -86,12 +86,12 @@
     "commands": [
       {
         "command": "landxml.preview.open",
-        "title": "LandXML: Mở xem trước",
+        "title": "LandXML: Open Preview",
         "icon": "$(preview)"
       },
       {
         "command": "landxml.preview.openToSide",
-        "title": "LandXML: Mở xem trước sang bên"
+        "title": "LandXML: Open Preview to the Side"
       }
     ],
     "menus": {

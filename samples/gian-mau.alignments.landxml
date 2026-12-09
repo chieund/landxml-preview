@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-12-09" time="17:20:00">
+<Units><Metric linearUnit="meter" areaUnit="squareMeter" volumeUnit="cubicMeter" angularUnit="decimal degrees" directionUnit="decimal degrees"/></Units>
+<Project name="gian-mau"/>
+<Application name="Planmind" manufacturer="Planmind" version="0.1.0"/>
+<Alignments name="gian-mau">
+<Alignment name="CL" desc="CL" length="120.000000" staStart="-20.000000">
+<CoordGeom>
+<Line length="120.000000"><Start>0.000000 0.000000</Start><End>0.000000 120.000000</End></Line>
+</CoordGeom>
+<Profile name="CL"><ProfAlign name="CL">
+<PVI>-20.000000 12.000000</PVI>
+<PVI>100.000000 12.000000</PVI>
+</ProfAlign></Profile>
+</Alignment>
+</Alignments>
+</LandXML>

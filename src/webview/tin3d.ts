@@ -64,7 +64,7 @@ export class Tin3D {
 
     this.empty = document.createElement('div');
     this.empty.className = 'view-empty';
-    this.empty.textContent = 'Không có bề mặt TIN nào trong tệp.';
+    this.empty.textContent = 'No TIN surfaces in this file.';
     this.empty.hidden = true;
     this.el.appendChild(this.empty);
 
@@ -256,12 +256,12 @@ export class Tin3D {
   }
 
   private updateStatus(stats?: { vertices: number; triangles: number }): void {
-    const parts: string[] = [`${this.surfaces.length} bề mặt`];
+    const parts: string[] = [`${this.surfaces.length} surface${this.surfaces.length === 1 ? '' : 's'}`];
     if (stats) {
-      parts.push(`${stats.vertices.toLocaleString('vi-VN')} đỉnh`);
-      parts.push(`${stats.triangles.toLocaleString('vi-VN')} tam giác`);
+      parts.push(`${stats.vertices.toLocaleString('en-US')} vertices`);
+      parts.push(`${stats.triangles.toLocaleString('en-US')} triangles`);
     }
-    parts.push(`cao độ ${this.minZ.toFixed(1)}–${this.maxZ.toFixed(1)} m`);
+    parts.push(`elevation ${this.minZ.toFixed(1)}–${this.maxZ.toFixed(1)} m`);
     this.onStatus?.(parts.join('  ·  '));
   }
 

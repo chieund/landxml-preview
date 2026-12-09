@@ -32,12 +32,12 @@ function button(label: string, className: string): HTMLButtonElement {
 function formatNumber(value: number): string {
   const abs = Math.abs(value);
   const digits = abs >= 1000 ? 0 : abs >= 100 ? 1 : 2;
-  return value.toLocaleString('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
 const app = document.getElementById('app');
 if (!app) {
-  throw new Error('Không tìm thấy phần tử #app trong webview.');
+  throw new Error('Could not find the #app element in the webview.');
 }
 app.replaceChildren();
 
@@ -50,7 +50,7 @@ let tinDirty = true;
 const toolbar = el('div', 'toolbar');
 const brand = el('div', 'brand');
 const titleEl = el('div', 'file-title', 'LandXML Preview');
-const subtitleEl = el('div', 'file-subtitle', 'Đang chờ dữ liệu…');
+const subtitleEl = el('div', 'file-subtitle', 'Waiting for data…');
 brand.append(titleEl, subtitleEl);
 
 const actions = el('div', 'toolbar-actions');
@@ -59,10 +59,10 @@ const btn2d = button('2D', 'seg-btn');
 const btn3d = button('3D', 'seg-btn');
 segmented.append(btn2d, btn3d);
 
-const wireBtn = button('Lưới', 'tool-btn');
+const wireBtn = button('Wireframe', 'tool-btn');
 wireBtn.hidden = true;
-const fitBtn = button('Vừa khung', 'tool-btn');
-const sidebarBtn = button('Ẩn cây', 'tool-btn');
+const fitBtn = button('Fit', 'tool-btn');
+const sidebarBtn = button('Hide tree', 'tool-btn');
 actions.append(segmented, wireBtn, fitBtn, sidebarBtn);
 toolbar.append(brand, actions);
 
@@ -138,12 +138,12 @@ function describeSelection(sel: Selection): string {
         return '';
       }
       const points = segmentsToPoints(alignment.segments);
-      const length = alignment.length !== undefined ? `${formatNumber(alignment.length)} m` : `${formatNumber(points.length)} điểm`;
-      return `Tuyến: ${alignment.name} · ${length}`;
+      const length = alignment.length !== undefined ? `${formatNumber(alignment.length)} m` : `${formatNumber(points.length)} points`;
+      return `Alignment: ${alignment.name} · ${length}`;
     }
     case 'surface': {
       const surface = model.surfaces[sel.index];
-      return surface ? `Bề mặt: ${surface.name} · ${surface.points.length} đỉnh` : '';
+      return surface ? `Surface: ${surface.name} · ${surface.points.length} vertices` : '';
     }
     case 'parcel': {
       const parcel = model.parcels[sel.index];
@@ -151,18 +151,18 @@ function describeSelection(sel: Selection): string {
         return '';
       }
       const area = parcel.area !== undefined ? ` · ${formatNumber(parcel.area)} m²` : '';
-      return `Thửa đất: ${parcel.name}${area}`;
+      return `Parcel: ${parcel.name}${area}`;
     }
     case 'planFeature': {
       const feature = model.planFeatures[sel.index];
-      return feature ? `Đường địa hình: ${feature.name}` : '';
+      return feature ? `Plan feature: ${feature.name}` : '';
     }
     case 'point': {
       const point = model.points[sel.index];
       if (!point) {
         return '';
       }
-      return `Điểm ${point.name || point.id}: E ${formatNumber(point.pos.e)} · N ${formatNumber(point.pos.n)} · Z ${formatNumber(point.pos.z)}`;
+      return `Point ${point.name || point.id}: E ${formatNumber(point.pos.e)} · N ${formatNumber(point.pos.n)} · Z ${formatNumber(point.pos.z)}`;
     }
   }
 }
@@ -183,7 +183,7 @@ function onSelect(sel: Selection): void {
 
 function showError(message: string): void {
   errorBox.replaceChildren();
-  errorBox.append(el('div', 'error-title', 'Không đọc được LandXML'), el('pre', 'error-message', message));
+  errorBox.append(el('div', 'error-title', 'Could not read LandXML'), el('pre', 'error-message', message));
   errorBox.hidden = false;
 }
 
@@ -198,16 +198,16 @@ function updateSubtitle(current: LandXmlModel): void {
     parts.push(`LandXML ${current.header.version}`);
   }
   if (current.alignments.length) {
-    parts.push(`${current.alignments.length} tuyến`);
+    parts.push(`${current.alignments.length} alignment${current.alignments.length === 1 ? '' : 's'}`);
   }
   if (current.surfaces.length) {
-    parts.push(`${current.surfaces.length} bề mặt`);
+    parts.push(`${current.surfaces.length} surface${current.surfaces.length === 1 ? '' : 's'}`);
   }
   if (current.parcels.length) {
-    parts.push(`${current.parcels.length} thửa`);
+    parts.push(`${current.parcels.length} parcel${current.parcels.length === 1 ? '' : 's'}`);
   }
   if (current.points.length) {
-    parts.push(`${current.points.length} điểm`);
+    parts.push(`${current.points.length} point${current.points.length === 1 ? '' : 's'}`);
   }
   subtitleEl.textContent = parts.join('  ·  ') || 'LandXML';
 }
@@ -233,22 +233,22 @@ function load(text: string, fileName?: string): void {
     }
 
     const stats = countModel(parsed);
-    statusRight.textContent = `${stats.vertices.toLocaleString('vi-VN')} đỉnh · ${stats.triangles.toLocaleString('vi-VN')} tam giác`;
-    statusLeft.textContent = parsed.warnings[0] ?? 'Sẵn sàng';
+    statusRight.textContent = `${stats.vertices.toLocaleString('en-US')} vertices · ${stats.triangles.toLocaleString('en-US')} triangles`;
+    statusLeft.textContent = parsed.warnings[0] ?? 'Ready';
   } catch (error) {
     model = null;
     const message = error instanceof Error ? error.message : String(error);
     showError(message);
     titleEl.textContent = fileName || 'LandXML';
-    subtitleEl.textContent = 'Lỗi phân tích';
+    subtitleEl.textContent = 'Parse error';
     statusRight.textContent = '';
-    statusLeft.textContent = 'Không phân tích được tệp';
+    statusLeft.textContent = 'Could not parse the file';
 
     sidebar.replaceChildren();
     const errorHeader = el('div', 'tree-header');
     errorHeader.append(
       el('div', 'tree-file', fileName || 'LandXML'),
-      el('div', 'file-subtitle', 'Không phân tích được'),
+      el('div', 'file-subtitle', 'Could not parse'),
     );
     sidebar.append(errorHeader, el('div', 'tree-warning', message));
 
@@ -278,7 +278,7 @@ wireBtn.addEventListener('click', () => {
 
 sidebarBtn.addEventListener('click', () => {
   const hidden = app.classList.toggle('sidebar-hidden');
-  sidebarBtn.textContent = hidden ? 'Hiện cây' : 'Ẩn cây';
+  sidebarBtn.textContent = hidden ? 'Show tree' : 'Hide tree';
   requestAnimationFrame(() => {
     plan.refresh();
     tin.refresh();

@@ -9,7 +9,7 @@ export interface TreeCallbacks {
 function formatNumber(value: number): string {
   const abs = Math.abs(value);
   const digits = abs >= 1000 ? 0 : 1;
-  return value.toLocaleString('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -78,7 +78,7 @@ export function renderTree(host: HTMLElement, model: LandXmlModel, callbacks: Tr
 
   const header = element('div', 'tree-header');
   header.append(element('div', 'tree-file', model.fileName || 'LandXML'));
-  const reveal = element('button', 'link-button', 'Mở XML nguồn');
+  const reveal = element('button', 'link-button', 'Open XML source');
   reveal.type = 'button';
   reveal.addEventListener('click', callbacks.onRevealSource);
   header.append(reveal);
@@ -90,37 +90,37 @@ export function renderTree(host: HTMLElement, model: LandXmlModel, callbacks: Tr
     host.append(warn);
   }
 
-  const info = section('Thông tin tệp', null, true, '#7e8a97');
+  const info = section('File info', null, true, '#7e8a97');
   info.body.append(
-    infoRow('Phiên bản', model.header.version),
-    infoRow('Ngày', [model.header.date, model.header.time].filter(Boolean).join(' ')),
-    infoRow('Dự án', model.project.name),
-    infoRow('Ứng dụng', model.application.name),
-    infoRow('Hệ tọa độ', model.coordinateSystem),
-    infoRow('Đơn vị dài', model.units.linear),
-    infoRow('Đơn vị góc', model.units.angular),
+    infoRow('Version', model.header.version),
+    infoRow('Date', [model.header.date, model.header.time].filter(Boolean).join(' ')),
+    infoRow('Project', model.project.name),
+    infoRow('Application', model.application.name),
+    infoRow('Coordinate system', model.coordinateSystem),
+    infoRow('Linear unit', model.units.linear),
+    infoRow('Angular unit', model.units.angular),
   );
   host.append(info.root);
 
-  const alignments = section('Tuyến (Alignment)', model.alignments.length, true, '#4fc3f7');
+  const alignments = section('Alignments', model.alignments.length, true, '#4fc3f7');
   model.alignments.slice(0, MAX_ITEMS_PER_SECTION).forEach((alignment, index) => {
-    const meta = alignment.length !== undefined ? `${formatNumber(alignment.length)} m` : `${alignment.segments.length} đoạn`;
+    const meta = alignment.length !== undefined ? `${formatNumber(alignment.length)} m` : `${alignment.segments.length} segments`;
     alignments.body.append(
       itemRow(alignment.name, meta, '#4fc3f7', () => callbacks.onSelect({ kind: 'alignment', index })),
     );
   });
   host.append(alignments.root);
 
-  const surfaces = section('Bề mặt (Surface)', model.surfaces.length, model.surfaces.length <= 5, '#9575cd');
+  const surfaces = section('Surfaces', model.surfaces.length, model.surfaces.length <= 5, '#9575cd');
   model.surfaces.slice(0, MAX_ITEMS_PER_SECTION).forEach((surface, index) => {
-    const meta = `${surface.points.length} đỉnh · ${surface.faces.length} tam giác`;
+    const meta = `${surface.points.length} vertices · ${surface.faces.length} triangles`;
     surfaces.body.append(
       itemRow(surface.name, meta, '#9575cd', () => callbacks.onSelect({ kind: 'surface', index })),
     );
   });
   host.append(surfaces.root);
 
-  const parcels = section('Thửa đất (Parcel)', model.parcels.length, true, '#81c784');
+  const parcels = section('Parcels', model.parcels.length, true, '#81c784');
   model.parcels.slice(0, MAX_ITEMS_PER_SECTION).forEach((parcel, index) => {
     const meta = parcel.area !== undefined ? `${formatNumber(parcel.area)} m²` : '';
     parcels.body.append(
@@ -129,7 +129,7 @@ export function renderTree(host: HTMLElement, model: LandXmlModel, callbacks: Tr
   });
   host.append(parcels.root);
 
-  const features = section('Đường địa hình (PlanFeature)', model.planFeatures.length, model.planFeatures.length > 0, '#ffb74d');
+  const features = section('Plan features', model.planFeatures.length, model.planFeatures.length > 0, '#ffb74d');
   model.planFeatures.slice(0, MAX_ITEMS_PER_SECTION).forEach((feature, index) => {
     features.body.append(
       itemRow(feature.name, feature.code, '#ffb74d', () =>
@@ -139,7 +139,7 @@ export function renderTree(host: HTMLElement, model: LandXmlModel, callbacks: Tr
   });
   host.append(features.root);
 
-  const points = section('Điểm đo (CgPoint)', model.points.length, false, '#ef5350');
+  const points = section('Points (CgPoint)', model.points.length, false, '#ef5350');
   model.points.slice(0, MAX_ITEMS_PER_SECTION).forEach((point, index) => {
     const meta = `E ${formatNumber(point.pos.e)} · N ${formatNumber(point.pos.n)}`;
     points.body.append(
@@ -155,7 +155,7 @@ export function renderTree(host: HTMLElement, model: LandXmlModel, callbacks: Tr
     const sectionCount = Number(detail.root.querySelector('.tree-count')?.textContent ?? '0');
     if (sectionCount > total) {
       detail.body.append(
-        element('div', 'tree-more', `… và ${sectionCount - total} mục khác (ẩn bớt để giữ hiệu năng)`),
+        element('div', 'tree-more', `… and ${sectionCount - total} more (hidden to keep things fast)`),
       );
     }
   }

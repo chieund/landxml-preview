@@ -63,7 +63,7 @@ export class LandXmlEditorProvider implements vscode.CustomTextEditorProvider {
         pushDocument();
       }
       if (msg.type === 'reveal') {
-        // Bring the underlying text document back into focus (used by "Mở XML" button).
+        // Bring the underlying text document back into focus (used by the "Open XML" button).
         suppressAutoOpen(document.uri);
         void vscode.window.showTextDocument(document, { preview: false, viewColumn: panel.viewColumn });
       }
@@ -100,7 +100,7 @@ export class LandXmlEditorProvider implements vscode.CustomTextEditorProvider {
     ].join('; ');
 
     return /* html */ `<!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="${csp}" />

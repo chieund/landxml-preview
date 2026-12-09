@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { LandXmlEditorProvider, VIEW_TYPE, VIEW_TYPE_XML } from './preview/LandXmlEditorProvider';
 import { isAutoOpenSuppressed } from './autoOpenState';
 
-/** `.xml` dùng viewType riêng (khai báo với priority "option"), còn `.landxml` là mặc định. */
+/** `.xml` uses its own viewType (declared with priority "option"); `.landxml` is the default. */
 function viewTypeFor(uri: vscode.Uri): string {
   return /\.xml$/i.test(uri.path) ? VIEW_TYPE_XML : VIEW_TYPE;
 }
@@ -21,8 +21,8 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     vscode.window.registerCustomEditorProvider(VIEW_TYPE, provider, registration),
-    // Cùng provider, viewType riêng cho *.xml để không chiếm quyền mở mặc định
-    // của mọi tệp XML; tệp nào có nội dung LandXML sẽ được tự mở bằng preview.
+    // Same provider, separate viewType for *.xml so we do not take over the
+    // default action for every XML file; files containing LandXML open automatically.
     vscode.window.registerCustomEditorProvider(VIEW_TYPE_XML, provider, registration),
   );
 
@@ -33,7 +33,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('landxml.preview.open', async (uri?: vscode.Uri) => {
       const target = resolveTarget(uri);
       if (!target) {
-        void vscode.window.showWarningMessage('Không có tệp LandXML nào đang mở.');
+        void vscode.window.showWarningMessage('No LandXML file is currently open.');
         return;
       }
       await vscode.commands.executeCommand('vscode.openWith', target, viewTypeFor(target));
@@ -42,7 +42,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('landxml.preview.openToSide', async (uri?: vscode.Uri) => {
       const target = resolveTarget(uri);
       if (!target) {
-        void vscode.window.showWarningMessage('Không có tệp LandXML nào đang mở.');
+        void vscode.window.showWarningMessage('No LandXML file is currently open.');
         return;
       }
       await vscode.commands.executeCommand(
@@ -54,7 +54,7 @@ export function activate(context: vscode.ExtensionContext): void {
     }),
   );
 
-  // --- Tự mở preview cho tệp *.xml có nội dung LandXML ---------------------
+  // --- Auto-open preview for *.xml files that contain LandXML --------------
   const handled = new Set<string>();
 
   const maybeAutoOpen = async (document: vscode.TextDocument): Promise<void> => {
@@ -87,7 +87,7 @@ export function activate(context: vscode.ExtensionContext): void {
     try {
       await vscode.commands.executeCommand('vscode.openWith', document.uri, VIEW_TYPE_XML);
     } catch {
-      // Nếu không mở được (ví dụ đang ở chế độ readonly đặc biệt), bỏ qua.
+      // If it cannot be opened (e.g. a special read-only mode), ignore it.
       handled.delete(key);
     }
   };

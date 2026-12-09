@@ -1,68 +1,68 @@
-# Phát hành lên VS Code Marketplace
+# Publishing to the VS Code Marketplace
 
-Tài liệu ngắn cho người bảo trì. Không hiển thị trên trang Marketplace.
+A short maintainer guide. Not shown on the Marketplace page.
 
-## 1. Chuẩn bị tài khoản
+## 1. Prepare your account
 
-1. Tạo **publisher** tại <https://marketplace.visualstudio.com/manage> (ví dụ `chieund`).
-2. Tạo **Personal Access Token (PAT)** trên Azure DevOps:
-   - Organization: bất kỳ organization bạn có quyền.
+1. Create a **publisher** at <https://marketplace.visualstudio.com/manage> (for example `chieund`).
+2. Create a **Personal Access Token (PAT)** on Azure DevOps:
+   - Organization: any organization you have access to.
    - Scopes: **Marketplace → Manage**.
-   - Lưu token ở nơi an toàn.
+   - Store the token somewhere safe.
 
-## 2. Kiểm tra metadata trước khi publish
+## 2. Verify metadata before publishing
 
-Mở `package.json` và cập nhật cho đúng thực tế:
+Open `package.json` and make sure it matches reality:
 
-- `publisher` — phải trùng publisher đã tạo.
-- `repository.url`, `bugs.url`, `homepage` — **thay `chieund/landxml-preview` bằng repo GitHub thật của bạn**. vsce dùng URL này để rewrite ảnh trong README; nếu repo không tồn tại, ảnh trên Marketplace sẽ bị 404.
-- `version` — tăng theo Semantic Versioning.
-- `engines.vscode` — phiên bản VS Code tối thiểu.
+- `publisher` — must match the publisher you created.
+- `repository.url`, `bugs.url`, `homepage` — **replace `chieund/landxml-preview` with your real GitHub repo**. vsce uses this URL to rewrite images in the README; if the repo does not exist, images on the Marketplace will 404.
+- `version` — bump following Semantic Versioning.
+- `engines.vscode` — minimum supported VS Code version.
 
-Kiểm tra nhanh:
+Quick check:
 
 ```bash
 npm run typecheck
 npm run vsix
 ```
 
-Mở file `.vsix` vừa tạo để xem danh sách tệp có đúng không (icon, README, media…).
+Open the generated `.vsix` to confirm the file list (icon, README, media…).
 
-## 3. Đăng nhập và publish
+## 3. Log in and publish
 
 ```bash
 npx @vscode/vsce login chieund
-# dán PAT khi được hỏi
+# paste the PAT when prompted
 
 npx @vscode/vsce publish
-# hoặc publish bản vá / bản phụ
+# or publish a patch / minor release
 npx @vscode/vsce publish patch
 npx @vscode/vsce publish minor
 ```
 
-Nếu chỉ muốn đóng gói để cài thủ công:
+If you only want to package for manual installation:
 
 ```bash
 npm run vsix
 code --install-extension landxml-preview-0.0.1.vsix
 ```
 
-## 4. Checklist trước khi publish
+## 4. Pre-publish checklist
 
-- [ ] `version` đã tăng và `CHANGELOG.md` đã cập nhật.
-- [ ] `repository` trỏ đúng repo công khai.
-- [ ] `media/icon.png` là PNG ≥ 128×128 (hiện tại 256×256).
-- [ ] Ảnh trong `media/screenshots/` tồn tại và đúng đường dẫn trong README.
-- [ ] README không còn đường dẫn/placeholder sai.
-- [ ] `README.md` có mô tả, tính năng, ảnh chụp, FAQ, giấy phép.
-- [ ] `LICENSE` khớp với trường `license`.
-- [ ] Đã thử cài từ `.vsix` và mở cả `.landxml` lẫn `.xml`.
+- [ ] `version` is bumped and `CHANGELOG.md` is updated.
+- [ ] `repository` points to the correct public repo.
+- [ ] `media/icon.png` is a PNG ≥ 128×128 (currently 256×256).
+- [ ] Images in `media/screenshots/` exist and match the paths in the README.
+- [ ] The README has no broken links or placeholders.
+- [ ] `README.md` has a description, features, screenshots, FAQ and license.
+- [ ] `LICENSE` matches the `license` field.
+- [ ] You have installed from the `.vsix` and opened both `.landxml` and `.xml` files.
 
-## 5. Ảnh trong README
+## 5. README images
 
-- README dùng đường dẫn tương đối: `media/screenshots/2d-plan.png`.
-- Khi có `repository`, vsce tự rewrite sang `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/media/screenshots/...`.
-- Nếu không dùng GitHub, có thể truyền URL gốc khi đóng gói:
+- The README uses relative paths: `media/screenshots/2d-plan.png`.
+- With `repository` set, vsce rewrites them to `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/media/screenshots/...` automatically.
+- If you are not using GitHub, pass base URLs when packaging:
 
 ```bash
 npx @vscode/vsce package \
@@ -70,14 +70,14 @@ npx @vscode/vsce package \
   --baseImagesUrl https://your-host/landxml-preview/
 ```
 
-## 6. Open VSX (tuỳ chọn)
+## 6. Open VSX (optional)
 
-Với các bản phân phối VS Code không dùng Marketplace (VSCodium, Gitpod…):
+For VS Code distributions that do not use the Marketplace (VSCodium, Gitpod…):
 
 ```bash
 npx ovsx publish landxml-preview-0.0.1.vsix -p <token>
 ```
 
-## 7. Ghi chú về kích thước gói
+## 7. Note on package size
 
-`dist/webview.js` ~522 KB vì đã bundle three.js để chạy offline. Đây là đánh đổi có chủ đích; nếu cần giảm, có thể tách three.js thành chunk tải riêng hoặc dùng bản build gọn hơn.
+`dist/webview.js` is ~522 KB because it bundles three.js so everything runs offline. This is a deliberate trade-off; to shrink it you could split three.js into a lazily loaded chunk or use a slimmer build.

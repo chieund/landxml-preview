@@ -1,24 +1,24 @@
 # Changelog
 
-Mọi thay đổi đáng chú ý của extension **LandXML Preview** được ghi ở đây.
+All notable changes to the **LandXML Preview** extension are documented here.
 
-Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [0.0.1] — 2026-12-10
 
-### Thêm mới
+### Added
 
-- Custom editor cho `*.landxml` (mặc định) và `*.xml` (qua *Open With…*).
-- Bản đồ mặt bằng 2D: Alignment (`Line`, `Curve`, `Spiral`, `IrregularLine`), Parcel, PlanFeature, CgPoint.
-- Xem bề mặt **TIN 3D** bằng three.js, tô màu theo cao độ, bật/tắt lưới tam giác.
-- Cây cấu trúc XML kèm thông tin tệp, đơn vị, hệ tọa độ; chọn đối tượng để zoom.
-- Cập nhật trực tiếp khi sửa tệp (debounce 150 ms).
-- Tự nhận diện nội dung `<LandXML>` trong tệp `.xml` và mở preview (thiết lập `landxml.preview.autoOpen`).
-- Đọc toạ độ đúng chuẩn LandXML: Northing – Easting – Elevation.
-- Giao diện theo theme sáng/tối, thước tỉ lệ, lưới toạ độ, mũi Bắc.
-- Báo lỗi XML theo dòng/cột.
+- Custom editor for `*.landxml` (default) and `*.xml` (via *Open With…*).
+- 2D plan view: Alignment (`Line`, `Curve`, `Spiral`, `IrregularLine`), Parcel, PlanFeature, CgPoint.
+- **3D TIN surface** view powered by three.js, colored by elevation, with a wireframe toggle.
+- XML structure tree with file info, units and coordinate system; click an object to zoom to it.
+- Live updates while editing the file (150 ms debounce).
+- Auto-detects `<LandXML>` content in `.xml` files and opens the preview (setting `landxml.preview.autoOpen`).
+- Reads coordinates in the correct LandXML order: Northing – Easting – Elevation.
+- Theme-aware UI, scale bar, coordinate grid, north arrow.
+- Line/column XML error reporting.
 
-### Ghi chú
+### Notes
 
-- `Spiral` và `IrregularLine` hiện được xấp xỉ bằng polyline.
-- Chưa hỗ trợ vẽ trắc dọc, PipeNetwork và Superelevation.
+- `Spiral` and `IrregularLine` are currently approximated as polylines.
+- Profile drawing, PipeNetwork and Superelevation are not yet supported.

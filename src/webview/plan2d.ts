@@ -92,7 +92,7 @@ export class Plan2D {
 
     const ctx = this.canvas.getContext('2d');
     if (!ctx) {
-      throw new Error('Không khởi tạo được canvas 2D.');
+      throw new Error('Could not initialize the 2D canvas.');
     }
     this.ctx = ctx;
 
