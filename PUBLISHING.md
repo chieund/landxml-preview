@@ -4,7 +4,7 @@ A short maintainer guide. Not shown on the Marketplace page.
 
 ## 1. Prepare your account
 
-1. Create a **publisher** at <https://marketplace.visualstudio.com/manage> (for example `chieund`).
+1. Create a **publisher** at <https://marketplace.visualstudio.com/manage> (for example `bumkom`).
 2. Create a **Personal Access Token (PAT)** on Azure DevOps:
    - Organization: any organization you have access to.
    - Scopes: **Marketplace → Manage**.
@@ -15,7 +15,7 @@ A short maintainer guide. Not shown on the Marketplace page.
 Open `package.json` and make sure it matches reality:
 
 - `publisher` — must match the publisher you created.
-- `repository.url`, `bugs.url`, `homepage` — **replace `chieund/landxml-preview` with your real GitHub repo**. vsce uses this URL to rewrite images in the README; if the repo does not exist, images on the Marketplace will 404.
+- `repository.url`, `bugs.url`, `homepage` — point these at your real public GitHub repo (currently `chieund/landxml-preview`). vsce uses this URL to rewrite images in the README; if the repo does not exist, images on the Marketplace will 404. The GitHub owner does **not** have to match the Marketplace publisher ID.
 - `version` — bump following Semantic Versioning.
 - `engines.vscode` — minimum supported VS Code version.
 
@@ -31,7 +31,7 @@ Open the generated `.vsix` to confirm the file list (icon, README, media…).
 ## 3. Log in and publish
 
 ```bash
-npx @vscode/vsce login chieund
+npx @vscode/vsce login bumkom
 # paste the PAT when prompted
 
 npx @vscode/vsce publish
