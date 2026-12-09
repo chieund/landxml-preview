@@ -44,7 +44,7 @@ If you only want to package for manual installation:
 
 ```bash
 npm run vsix
-code --install-extension landxml-preview-0.0.1.vsix
+code --install-extension landxml-preview-0.0.2.vsix
 ```
 
 ## 4. Pre-publish checklist
@@ -75,7 +75,7 @@ npx @vscode/vsce package \
 For VS Code distributions that do not use the Marketplace (VSCodium, Gitpod…):
 
 ```bash
-npx ovsx publish landxml-preview-0.0.1.vsix -p <token>
+npx ovsx publish landxml-preview-0.0.2.vsix -p <token>
 ```
 
 ## 7. Note on package size

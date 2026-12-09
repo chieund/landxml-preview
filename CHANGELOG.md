@@ -4,6 +4,15 @@ All notable changes to the **LandXML Preview** extension are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.0.2] — 2026-12-10
+
+### Changed
+
+- Full English UI: toolbar, sidebar tree, status bar, error messages and command titles.
+- English documentation: `README.md` (SEO-focused for the Marketplace), `CHANGELOG.md`, `PUBLISHING.md` and the extension description/settings.
+- Numbers now use `en-US` formatting (decimal point).
+- Regenerated the sample dataset and all screenshots in English.
+
 ## [0.0.1] — 2026-12-10
 
 ### Added

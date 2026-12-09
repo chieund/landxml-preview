@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.0.1-blue" />
+  <img alt="Version" src="https://img.shields.io/badge/version-0.0.2-blue" />
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-green" />
   <img alt="VS Code 1.95+" src="https://img.shields.io/badge/VS%20Code-%5E1.95-007ACC" />
   <img alt="100% offline" src="https://img.shields.io/badge/offline-100%25-success" />
@@ -57,7 +57,7 @@ The extension runs **completely offline**, sends no data anywhere, follows the V
 ### Install from a `.vsix`
 
 ```bash
-code --install-extension landxml-preview-0.0.1.vsix
+code --install-extension landxml-preview-0.0.2.vsix
 ```
 
 ### Try the sample data

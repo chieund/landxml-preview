@@ -2,7 +2,7 @@
   "name": "landxml-preview",
   "displayName": "LandXML Preview",
   "description": "View LandXML in 2D/3D: alignments, TIN surfaces, parcels and survey points. Offline, VN-2000 ready.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "chieund",
   "license": "MIT",
   "icon": "media/icon.png",

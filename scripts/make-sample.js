@@ -119,7 +119,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   </Units>
   <CoordinateSystem name="VN-2000 / TM-3 105 do 00"/>
   <Project name="LandXML Preview sample project" desc="Illustrative data"/>
-  <Application name="LandXML Preview" manufacturer="chieund" version="0.0.1"/>
+  <Application name="LandXML Preview" manufacturer="chieund" version="0.0.2"/>
   <Alignments name="Alignments">
 ${alignments}
   </Alignments>
