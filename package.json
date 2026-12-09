@@ -1,0 +1,125 @@
+{
+  "name": "landxml-preview",
+  "displayName": "LandXML Preview",
+  "description": "Xem LandXML 2D/3D: tuyến, bề mặt TIN, thửa đất, điểm khảo sát. Offline, hỗ trợ VN-2000.",
+  "version": "0.0.1",
+  "publisher": "chieund",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chieund/landxml-preview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chieund/landxml-preview/issues"
+  },
+  "homepage": "https://github.com/chieund/landxml-preview#readme",
+  "galleryBanner": {
+    "color": "#0d2f47",
+    "theme": "dark"
+  },
+  "markdown": "github",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "landxml",
+    "land xml",
+    "landxml viewer",
+    "landxml preview",
+    "civil 3d",
+    "tin surface",
+    "terrain",
+    "alignment",
+    "spiral",
+    "parcel",
+    "cogo",
+    "survey",
+    "gis",
+    "vn-2000",
+    "tcvn",
+    "3d"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCustomEditor:landxml.preview",
+    "onCustomEditor:landxml.preview.xml",
+    "onLanguage:xml"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "LandXML Preview",
+      "properties": {
+        "landxml.preview.autoOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tự động mở tệp .xml có nội dung <LandXML> bằng bản xem trước (thay vì editor văn bản)."
+        }
+      }
+    },
+    "customEditors": [
+      {
+        "viewType": "landxml.preview",
+        "displayName": "LandXML Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.landxml"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "landxml.preview.xml",
+        "displayName": "LandXML Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.xml"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "landxml.preview.open",
+        "title": "LandXML: Mở xem trước",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "landxml.preview.openToSide",
+        "title": "LandXML: Mở xem trước sang bên"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "landxml.preview.open",
+          "when": "resourceExtname == .xml || resourceExtname == .landxml",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production",
+    "typecheck": "tsc --noEmit",
+    "sample": "node scripts/make-sample.js",
+    "vsix": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/three": "^0.170.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.12",
+    "three": "^0.170.0",
+    "typescript": "^5.7.0"
+  }
+}

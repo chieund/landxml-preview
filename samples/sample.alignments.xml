@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-12-10" time="09:00:00">
+<Units><Metric linearUnit="meter" areaUnit="squareMeter" volumeUnit="cubicMeter" angularUnit="decimal degrees" directionUnit="decimal degrees"/></Units>
+<Project name="Planmind sample"/>
+<Application name="Planmind" manufacturer="Planmind" version="0.1.0"/>
+<Alignments name="Planmind sample">
+<Alignment name="CL1" desc="Bridge approach centreline" length="920.000000" staStart="0.000000">
+<CoordGeom>
+<Line length="150.000000"><Start>1200000.000000 500000.000000</Start><End>1200075.000000 500129.903811</End></Line>
+<Spiral length="60.000000" radiusStart="INF" radiusEnd="400.000000" rot="ccw" spiType="clothoid"><Start>1200075.000000 500129.903811</Start><PI>1200095.005896 500164.555039</PI><End>1200106.281646 500181.086415</End></Spiral>
+<Curve rot="ccw" radius="400.000000" length="180.000000"><Start>1200106.281646 500181.086415</Start><Center>1200436.732044 499955.692240</Center><End>1200237.217638 500302.382306</End></Curve>
+<Spiral length="60.000000" radiusStart="400.000000" radiusEnd="INF" rot="ccw" spiType="clothoid"><Start>1200237.217638 500302.382306</Start><PI>1200254.561433 500312.363373</PI><End>1200290.638567 500329.666088</End></Spiral>
+<Line length="120.000000"><Start>1200290.638567 500329.666088</Start><End>1200398.838071 500381.558932</End></Line>
+<Curve rot="cw" radius="600.000000" length="150.000000"><Start>1200398.838071 500381.558932</Start><Center>1200139.373848 500922.556452</Center><End>1200524.616885 500462.569711</End></Curve>
+<Line length="200.000000"><Start>1200524.616885 500462.569711</Start><End>1200677.945799 500590.984057</End></Line>
+</CoordGeom>
+<Profile name="CL1"><ProfAlign name="CL1">
+<PVI>0.000000 12.000000</PVI>
+<ParaCurve length="200.000000">300.000000 18.000000</ParaCurve>
+<ParaCurve length="250.000000">650.000000 14.500000</ParaCurve>
+<PVI>920.000000 16.000000</PVI>
+</ProfAlign></Profile>
+</Alignment>
+</Alignments>
+</LandXML>

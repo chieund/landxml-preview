@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="LandXML Preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2035"/>
+      <stop offset="0.55" stop-color="#0d2f47"/>
+      <stop offset="1" stop-color="#0f4a5c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.18" r="0.85">
+      <stop offset="0" stop-color="#39d3ff" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#39d3ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="terrainA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fe6d8"/>
+      <stop offset="1" stop-color="#2b8f9c"/>
+    </linearGradient>
+    <linearGradient id="terrainB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fc0c0"/>
+      <stop offset="1" stop-color="#1c6a80"/>
+    </linearGradient>
+    <linearGradient id="terrainC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2aa3b4"/>
+      <stop offset="1" stop-color="#144e68"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffc93c"/>
+      <stop offset="1" stop-color="#ffe9a6"/>
+    </linearGradient>
+    <clipPath id="round">
+      <rect x="0" y="0" width="512" height="512" rx="112" ry="112"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#glow)"/>
+
+    <!-- lưới toạ độ mờ -->
+    <g stroke="#3aa9c9" stroke-width="2" opacity="0.16">
+      <path d="M64 0V512 M128 0V512 M192 0V512 M256 0V512 M320 0V512 M384 0V512 M448 0V512"/>
+      <path d="M0 64H512 M0 128H512 M0 192H512 M0 256H512 M0 320H512 M0 384H512 M0 448H512"/>
+    </g>
+
+    <!-- khối địa hình TIN -->
+    <g stroke="#bdf7ee" stroke-width="3" stroke-opacity="0.22" stroke-linejoin="round">
+      <path d="M300 138 L108 438 L214 438 Z" fill="url(#terrainA)"/>
+      <path d="M300 138 L214 438 L344 438 Z" fill="url(#terrainB)"/>
+      <path d="M300 138 L344 438 L462 438 Z" fill="url(#terrainC)"/>
+      <path d="M300 138 L214 438" fill="none"/>
+      <path d="M300 138 L344 438" fill="none"/>
+    </g>
+
+    <!-- đường đồng mức gợi địa hình -->
+    <g stroke="#d9fff9" stroke-opacity="0.20" stroke-width="3" fill="none">
+      <path d="M150 404 Q 300 372 424 408"/>
+      <path d="M196 352 Q 300 326 384 356"/>
+      <path d="M238 300 Q 300 282 348 304"/>
+      <path d="M272 250 Q 300 240 330 252"/>
+    </g>
+
+    <!-- mặt sáng của đỉnh -->
+    <path d="M300 138 L262 244 L332 244 Z" fill="#c8fff6" fill-opacity="0.30"/>
+
+    <!-- tuyến đường -->
+    <path d="M54 442 C 168 424, 196 316, 286 262 S 392 214, 458 88"
+          fill="none" stroke="#071a29" stroke-width="30" stroke-linecap="round" stroke-opacity="0.55"/>
+    <path d="M54 442 C 168 424, 196 316, 286 262 S 392 214, 458 88"
+          fill="none" stroke="url(#road)" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- điểm mốc khảo sát -->
+    <g>
+      <circle cx="64" cy="430" r="20" fill="#ffffff"/>
+      <circle cx="64" cy="430" r="11" fill="#ff6b6b"/>
+      <path d="M64 400V416 M64 444V460 M34 430H50 M78 430H94" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- viền trong -->
+    <rect x="3" y="3" width="506" height="506" rx="109" ry="109" fill="none"
+          stroke="#ffffff" stroke-opacity="0.10" stroke-width="6"/>
+  </g>
+</svg>
